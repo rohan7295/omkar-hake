@@ -1,0 +1,36 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --radius-lg: .75rem;
+}
+
+:root { color-scheme: light; --background: #f8fafc; --foreground: #10233e; --card: #ffffff; --card-foreground: #10233e; --border: #dbe5ee; --input: #dbe5ee; --ring: #3979bf; --primary: #2466a9; --primary-foreground: #ffffff; --muted-foreground: #64748b; }
+
+@layer base {
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-background text-foreground antialiased; }
+}
+
+@layer components {
+  .section-kicker { @apply text-xs font-bold uppercase tracking-[0.18em] text-[#3979bf]; }
+  .section-title { @apply mt-3 text-3xl font-semibold leading-tight tracking-[-0.03em] text-[#10233e] sm:text-4xl; }
+  .field-label { @apply flex flex-col gap-2 text-xs font-bold uppercase tracking-[0.08em] text-slate-600; }
+  .field-label input, .field-label select, .field-label textarea { @apply rounded-lg border border-slate-200 bg-white px-3.5 py-3 text-sm font-normal tracking-normal text-[#10233e] outline-none transition placeholder:text-slate-400 focus:border-[#3979bf] focus:ring-2 focus:ring-[#3979bf]/15; }
+  .field-label select { @apply appearance-none; }
+  .footer-heading { @apply mb-5 text-sm font-bold text-[#10233e]; }
+}
+
+button, a, select { -webkit-tap-highlight-color: transparent; }
